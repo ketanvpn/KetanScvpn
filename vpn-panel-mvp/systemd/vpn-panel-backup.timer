@@ -1,0 +1,10 @@
+[Unit]
+Description=Run VPN Panel MVP SQLite Backup every 6 hours
+
+[Timer]
+OnCalendar=*-*-* 00/6:00:00
+Persistent=true
+Unit=vpn-panel-backup.service
+
+[Install]
+WantedBy=timers.target

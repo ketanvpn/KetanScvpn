@@ -1,0 +1,10 @@
+[Unit]
+Description=Run VPN Panel MVP expiry job every 10 minutes
+
+[Timer]
+OnCalendar=*:0/10
+Persistent=true
+Unit=vpn-panel-expiry.service
+
+[Install]
+WantedBy=timers.target

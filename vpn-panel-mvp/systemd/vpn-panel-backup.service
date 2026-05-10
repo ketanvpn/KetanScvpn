@@ -1,0 +1,14 @@
+[Unit]
+Description=VPN Panel MVP SQLite Backup
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+Environment=APP_DIR=/root/.openclaw/workspace/vpn-panel-mvp
+Environment=DB_PATH=/root/.openclaw/workspace/vpn-panel-mvp/data/panel.db
+Environment=BACKUP_DIR=/root/.openclaw/workspace/vpn-panel-mvp/data/backups
+Environment=RETENTION_DAYS=14
+ExecStart=/root/.openclaw/workspace/vpn-panel-mvp/scripts/backup-sqlite.sh

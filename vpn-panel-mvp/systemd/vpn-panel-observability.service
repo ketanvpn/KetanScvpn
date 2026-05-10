@@ -1,0 +1,12 @@
+[Unit]
+Description=VPN Panel MVP Observability Check
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/root/.openclaw/workspace/vpn-panel-mvp
+Environment=APP_DIR=/root/.openclaw/workspace/vpn-panel-mvp
+Environment=DB_PATH=/root/.openclaw/workspace/vpn-panel-mvp/data/panel.db
+Environment=HEALTH_URL=https://vpn.ketantech.my.id/health
+ExecStart=/usr/bin/bash /root/.openclaw/workspace/vpn-panel-mvp/scripts/obs-check.sh

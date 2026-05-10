@@ -1,0 +1,10 @@
+[Unit]
+Description=Run VPN Panel MVP observability check every 5 minutes
+
+[Timer]
+OnCalendar=*:0/5
+Persistent=true
+Unit=vpn-panel-observability.service
+
+[Install]
+WantedBy=timers.target
